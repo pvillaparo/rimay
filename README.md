@@ -1,6 +1,6 @@
 # Rimay · Quechua interactivo · Beta pública
 
-Herramienta de práctica de quechua en español: 18 prácticas, 90 retos, diccionario de Nivel 1, taller de palabras y oraciones, guía de Nivel 2 y adverbios de Nivel 3. El taller ofrece 38 verbos del curso en pasado, presente y futuro, 28 sustantivos para practicar posesión con las siete personas, y 151 fichas de sufijos, cada una con un reto de escritura y otro de interpretación.
+Herramienta de práctica de quechua en español: 18 prácticas, 90 retos, diccionario bilingüe con material de clase y Simi Taqe, taller de palabras y oraciones, guía de Nivel 2 y adverbios de Nivel 3. El taller ofrece 38 verbos del curso en pasado, presente y futuro, 28 sustantivos para practicar posesión con las siete personas, y 151 fichas de sufijos, cada una con un reto de escritura y otro de interpretación.
 
 La identidad visual usa marrón, dorado y rojo oscuro, con una silueta de llama en la marca, la cabecera móvil y el icono del navegador.
 
@@ -13,6 +13,12 @@ El material base corresponde al curso de **Ronald Cjuyro Mescco, Academia Mayor 
 Consulta también `COPYRIGHT.md`. Cualquier licencia general del sitio o del repositorio que hospede la beta no concede derechos sobre los materiales educativos de la Academia Mayor de la Lengua Quechua.
 
 La adaptación organiza el material para facilitar la práctica. Las notas de revisión, diferencias entre niveles y ejemplos didácticos se identifican en la aplicación. No se afirma que esta beta sea una publicación oficial ni que cuente con el respaldo institucional de la Academia.
+
+## Diccionario
+
+El **Diccionario** reúne el material de clase y las 20 950 entradas de *Simi Taqe*, segunda edición, Academia Mayor de la Lengua Quechua, Cusco, 2005. El libro aporta 15 283 entradas en quechua y 5 667 en español. Una misma forma puede aparecer con varias acepciones o fuentes. La guía de lectura incluye las abreviaturas y las marcas regionales.
+
+Elige **Material de clase** o **Simi Taqe** para acotar la búsqueda. Combina categoría, tema, índice, inicial y palabras guardadas. En **Verbos**, **Conjugar** abre la base del curso y **Ver modelo** permite explorar una tabla orientativa para otros infinitivos simples. Solo los 38 verbos revisados del taller tienen ejercicios de conjugación. **Volver al diccionario** conserva la búsqueda.
 
 ## Cómo estudiar
 
@@ -33,7 +39,7 @@ El taller conserva la tabla de `llank'ay` (C02, p. 30) y aplica su modelo a otra
 
 **Sufijos** ofrece 151 fichas. Filtra por tema, busca una palabra o escribe una terminación con guion. Cada ficha permite escribir la forma, elegir su significado y consultar la explicación. Puedes hacer una serie de hasta cinco retos de la selección. Se conservan los identificadores de los ejercicios anteriores.
 
-En **Guía del curso** y **Taller → Sufijos** se puede abrir el inventario del Nivel 2. Distingue lo enseñado en clase de las lecturas de ejemplos y de los análisis que siguen abiertos. Se conservan las cinco vocales del quechua Collao, los apóstrofos y las tildes. Las referencias al *Simi Taqe* corresponden a la Academia Mayor de la Lengua Quechua, Cusco, 2005. Las páginas citadas son las del PDF.
+En **Guía del curso** y **Taller → Sufijos** se puede abrir el inventario del Nivel 2. Distingue lo enseñado en clase de las lecturas de ejemplos y de los análisis que siguen abiertos. Se conservan las cinco vocales del quechua Collao, los apóstrofos y las tildes. Las referencias al *Simi Taqe* corresponden a la Academia Mayor de la Lengua Quechua, Cusco, 2005. El inventario cita las páginas físicas del PDF. El diccionario cita las páginas impresas de la obra.
 
 No necesitas una cuenta ni instalar nada. Activa JavaScript. La aplicación no incluye cuentas, analítica ni servicios externos de seguimiento propios.
 
