@@ -2,7 +2,7 @@
 
 Materiales de aprendizaje: Academia Mayor de la Lengua Quechua. Los derechos sobre los materiales corresponden a la Academia Mayor de la Lengua Quechua. Esta adaptación facilita su práctica; no atribuye la autoría de los contenidos a quien la comparte.
 
-Material base: curso de Ronald Cjuyro Mescco, Academia Mayor de la Lengua Quechua, niveles 1 y 2.
+Material base: curso de Ronald Cjuyro Mescco, Academia Mayor de la Lengua Quechua, niveles 1 y 2. El taller incluye también materiales de la Academia del Nivel 3 sobre adverbios y modo indicativo.
 
 Los contenidos educativos de la Academia Mayor de la Lengua Quechua incluidos o adaptados en Rimay —vocabulario, ejemplos, paradigmas y material de clase— quedan expresamente excluidos de cualquier licencia general del sitio o repositorio donde se hospede esta beta, incluida una eventual licencia MIT. No se concede aquí una licencia para reutilizar o redistribuir dichos materiales.
 
