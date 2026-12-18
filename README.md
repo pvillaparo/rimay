@@ -1,6 +1,6 @@
 # Rimay · Quechua interactivo · Beta pública
 
-Herramienta de práctica de quechua en español: 18 prácticas, 90 retos, diccionario de Nivel 1, taller de conjugación, posesión y sufijos, y guía de Nivel 2. El taller ofrece 38 verbos del curso en pasado, presente y futuro, 28 sustantivos para practicar posesión con las siete personas, y 151 fichas de sufijos, cada una con un reto de escritura y otro de interpretación.
+Herramienta de práctica de quechua en español: 18 prácticas, 90 retos, diccionario de Nivel 1, taller de palabras y oraciones, guía de Nivel 2 y adverbios de Nivel 3. El taller ofrece 38 verbos del curso en pasado, presente y futuro, 28 sustantivos para practicar posesión con las siete personas, y 151 fichas de sufijos, cada una con un reto de escritura y otro de interpretación.
 
 La identidad visual usa marrón, dorado y rojo oscuro, con una silueta de llama en la marca, la cabecera móvil y el icono del navegador.
 
@@ -8,7 +8,7 @@ La identidad visual usa marrón, dorado y rojo oscuro, con una silueta de llama 
 
 Materiales de aprendizaje: Academia Mayor de la Lengua Quechua. Los derechos sobre los materiales corresponden a la Academia Mayor de la Lengua Quechua. Esta adaptación facilita su práctica; no atribuye la autoría de los contenidos a quien la comparte.
 
-El material base corresponde al curso de **Ronald Cjuyro Mescco, Academia Mayor de la Lengua Quechua**, niveles 1 y 2. Las referencias de lección y página se conservan en las actividades, el diccionario y la guía. Los PDF originales no se distribuyen en esta beta. Esta publicación no concede una licencia adicional sobre los materiales originales.
+El material base corresponde al curso de **Ronald Cjuyro Mescco, Academia Mayor de la Lengua Quechua**, niveles 1 y 2. El taller incorpora las fichas de la Academia *El adverbio y su clasificación* y *Modo indicativo* del Nivel 3. Las referencias de lección y página se conservan en las actividades, el diccionario y la guía. Los PDF originales no se distribuyen en esta beta. Esta publicación no concede una licencia adicional sobre los materiales originales.
 
 Consulta también `COPYRIGHT.md`. Cualquier licencia general del sitio o del repositorio que hospede la beta no concede derechos sobre los materiales educativos de la Academia Mayor de la Lengua Quechua.
 
@@ -16,7 +16,14 @@ La adaptación organiza el material para facilitar la práctica. Las notas de re
 
 ## Cómo estudiar
 
-Abre la aplicación y elige una práctica en **Tu recorrido**. **Repaso** vuelve sobre tus errores y respuestas programadas; **Diccionario** permite buscar en ambos idiomas. En **Taller**, elige un verbo, una persona y un tiempo; cambiar de verbo conserva el tiempo elegido. Puedes consultar su tabla y practicar cualquiera de las formas. **Guía del curso** reúne las explicaciones y referencias.
+Abre la aplicación y elige una práctica en **Tu recorrido**. **Repaso** vuelve sobre tus errores y respuestas programadas; **Diccionario** permite buscar en ambos idiomas. En **Taller → Conjugación**, elige un verbo, una persona y un tiempo. Cambiar de verbo conserva el tiempo elegido. Puedes consultar su tabla y practicar cualquiera de las formas. **Guía del curso** reúne las explicaciones y referencias.
+
+En **Taller → Combinar**, cambia entre **Oración** y **Palabra**. La propuesta se actualiza con el significado en español y el aporte de cada pieza. **Limpiar** quita los complementos o sufijos y conserva la base. Las combinaciones se mantienen al cambiar de pestaña dentro del taller hasta que recargues la página.
+
+- En **Oración**, elige entre nueve verbos, siete personas y tres tiempos. Prueba `paqarin` y luego `ch'isi` para comparar el futuro y el pasado. Cambiar a un tiempo incompatible quita ese adverbio. En este modelo se elige modo o cantidad y se usa una sola opción de afirmación, negación o prohibición. Con `ama` se forma un mandato negativo para una persona. Al quitarlo vuelves al indicativo.
+- En **Palabra**, elige un sustantivo, quién posee y las terminaciones. Compara `wasi-y-pi` con `wasi-y-kuna-pi`. La marca de plural cuenta las casas. Puedes llevar a la oración un lugar con `wasi` y `-pi` o un familiar con `-wan`. Al cambiar la palabra, pulsa **Usar … en la oración** para sustituir la anterior.
+- En **Adverbios**, busca en quechua o español y filtra las 82 entradas del Nivel 3 por tiempo, lugar, modo, cantidad, afirmación, negación o prohibición. Las dos acepciones de `amapas` conservan filas separadas. **Usar** lleva la forma a la oración. Las entradas de consulta requieren otro contexto.
+- En **Sufijos**, elige un tipo y una función. **Armar por partes** ofrece solo continuaciones que aparecen con la misma base y el mismo lema en las fichas. Con `wasi` prueba `-y` y luego elige `-pi` o `-kuna`. **Quitar el último** permite comparar los dos resultados. **Cambiar sufijos** abre el constructor cuando la ficha coincide con un modelo nominal.
 
 En **Taller → Empezar práctica mixta**, un solo clic prepara 10 retos aleatorios de conjugación, posesión y sufijos. Las tres secciones tienen una presencia equilibrada, con palabras distintas dentro de cada sección y los tres tiempos verbales. Cada pregunta conserva sus pistas, explicación y fuente. Los errores vuelven una vez para reforzarlos; al terminar puedes repetir los pendientes o elegir **Otra mezcla de 10 retos**. **Guardar y salir** permite retomar la sesión desde el taller o el recorrido.
 
