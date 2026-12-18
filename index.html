@@ -145,6 +145,9 @@ dialog.full-guide[open]{display:flex;flex-direction:column;overflow:hidden}
 .build-switch [aria-pressed=true]{box-shadow:0 1px 5px var(--shadow);background:var(--surface);color:var(--primary)}
 .build-fields{display:grid;grid-template-columns:1.14fr 1fr .84fr;gap:10px}
 .build-fields>div{min-width:0}
+.build-fields.object-field{margin-top:12px}
+.builder .build-fields.object-field>div:first-child{grid-column:1/-1}
+.object-field select{width:100%}
 .build-fields .field-label{letter-spacing:.8px;text-transform:uppercase;margin:0 0 6px}
 .build-fields select,#adverb-search{font-size:14px;border:1.5px solid var(--line);border-radius:11px;padding:10px 8px;color:var(--ink);height:43px;min-width:0;text-overflow:ellipsis;background:var(--surface)}
 .build-fields select:disabled{background:var(--surface-soft);opacity:1;color:var(--muted)}
@@ -615,26 +618,32 @@ const ADVERBS = {
 };
 
 // Subconjunto con una lectura concreta para las oraciones de práctica.
-// El mismo lema puede tener usos distintos. Cada clave pertenece a un solo grupo.
+// El mismo lema puede tener usos distintos. El grupo distingue las dos lecturas de sinchi.
 const PHRASE_OPTIONS = {
  tiempo:{
   paqarin:{tense:'futuro'}, minchha:{tense:'futuro'}, kunan:{tense:'presente'},
   "ch'isi":{tense:'pasado'}, ñaqha:{tense:'pasado',es:'hace un rato'}, chaymanta:{},
   "chawpi p'unchay":{}, "ch'isiyaq":{}, 'kuska tutata':{},
-  kunanpacha:{tense:'futuro'}, kunachallan:{tense:'presente'}
+  kunanpacha:{tense:'futuro'}, kunachallan:{tense:'presente'},
+  ñawpaq:{tense:'pasado'}, naqha:{tense:'pasado',es:'hace un rato'},
+  chayraq:{tense:'pasado'}, wiñaypaq:{tense:'futuro',es:'para siempre'}
  },
  lugar:{
   kaypi:{}, chaypi:{es:'allí'}, haqaypi:{}, kayllapi:{}, chaychapi:{},
-  ñawpaqpi:{}, qepapi:{}, wichaypi:{}, uraypi:{}, chawpipi:{es:'en el medio'}, chinpapi:{}
+  ñawpaqpi:{}, qepapi:{}, wichaypi:{}, uraypi:{}, chawpipi:{es:'en el medio'}, chinpapi:{},
+  pañapi:{es:'a la derecha'}, "lloq'epi":{es:'a la izquierda'},
+  ukhu:{suffix:'pi'}, hawa:{suffix:'pi'}, karu:{suffix:'pi'}
  },
  modo:{
   allin:{suffix:'ta'}, usqhay:{suffix:'ta',es:'rápido'}, 'aswan allin':{suffix:'ta'},
-  chhayna:{}, khayna:{}, yanqa:{es:'en vano'}
+  chhayna:{}, khayna:{}, yanqa:{es:'en vano'},
+  sinchi:{suffix:'ta'}, "ch'uya":{suffix:'ta',es:'con claridad'}, qonqay:{tense:'pasado'}
  },
- cantidad:{ancha:{suffix:'ta',es:'mucho'}, sinchi:{suffix:'ta',es:'mucho'},aslla:{suffix:'ta',es:'poco'}},
- afirmacion:{ari:{},riki:{}},
- negacion:{mana:{},manaraq:{es:'todavía no'},manachá:{es:'a lo mejor no'}},
- prohibicion:{ama:{},amaña:{},amaraq:{}}
+ cantidad:{ancha:{suffix:'ta',es:'mucho'}, sinchi:{suffix:'ta',es:'mucho'},aslla:{suffix:'ta',es:'poco'},
+  asqha:{suffix:'ta',es:'bastante'}, pisi:{suffix:'ta'}},
+ afirmacion:{ari:{},riki:{},hinan:{}, "sut'i":{}},
+ negacion:{mana:{},manaraq:{es:'todavía no'},manachá:{es:'a lo mejor no'},manas:{es:'dicen que no'}},
+ prohibicion:{ama:{},amaña:{},amaraq:{},amayá:{es:'no, pues'}}
 };
 for (const [type,choices] of Object.entries(PHRASE_OPTIONS)) {
  for (const [key,item] of Object.entries(choices)) {
@@ -653,7 +662,7 @@ const LLAMA_SILHOUETTE="<path d=\"M14 34h26c4 0 5-3 6-8l1-11c-3-4-3-9-1-13 4 3 6
 <script>'use strict';
 
 // El borrador no forma parte de una sesión de ejercicios ni modifica el progreso.
-const SENTENCE_VERBS=["llank'ay",'takiy','tusuy','rimay','puriy','puñuy','pujllay','waqay',"p'itay"];
+const SENTENCE_VERBS=Object.keys(LAB_VERBS);
 const newSentence=()=>({verb:"llank'ay",person:0,tense:'futuro',adverbs:{tiempo:'paqarin',cantidad:'ancha'},complement:null});
 const newWord=()=>({noun:'wasi',owner:0,small:false,plural:false,relation:'pi'});
 const workshop={mode:'sentence',group:'tiempo',sentence:newSentence(),word:newWord(),filter:'all',search:''};
@@ -703,44 +712,178 @@ function wordResult({noun,owner,plural,small,relation}){
  const es=combineText(preposition,det,nameEs,after).replace(/^a el /,'al ');
  return {q:pieces.map(([q])=>q.replace(/^-/,'')).join(''),es,pieces,refs};
 }
-function usableComplement(w){
- return w.relation==='pi'&&w.noun==='wasi'||w.relation==='wan'&&KIN.includes(w.noun);
+// La primera opción de cada verbo sirve de ejemplo. La lista limita los objetos
+// del ejercicio y conserva la referencia de cada sustantivo del curso.
+const DIRECT_OBJECTS={
+ allichay:['punku','tiyana'],iñiy:['chay'],kanay:['raphi'],maskhay:['chuku','qero','michi'],
+ "nak'ay":['khuchi'],pakay:['qolqe','chuku'],pallay:['papa','sara',"t'ika"],
+ qallariy:["llank'ay",'takiy'],qarpay:["t'ika",'sara'],hanpiy:['alqo','michi'],
+ khuyay:['ayllu'],kuchuy:["t'anta",'aycha'],maqchiy:["p'uku",'qero','manka'],
+ maylliy:["p'acha","p'uku",'qero'],munay:['ayllu'],oqariy:['rumi','manka'],
+ orqoy:['unu','qolqe'],"p'akiy":['qero',"p'uku"],qhaway:["t'ika",'michi'],
+ qoy:["t'anta",'qolqe'],saqey:['chuku','qero'],tarpuy:['sara','papa']
+};
+const EXTRA_OBJECTS={
+ chay:['eso','C05:10'],raphi:['la hoja','N1-05:3'],khuchi:['al cerdo','N1-07:12'],qolqe:['dinero','N1-02:5'],
+ sara:['maíz','N1-10:4'],papa:['papa','N1-10:3'],ayllu:['familia','N1-04:2'],
+ "t'anta":['pan','N1-10:5'],aycha:['la carne','N1-10:1'],"p'acha":['la ropa','N1-09:2'],
+ rumi:['la piedra','N1-05:3'],unu:['agua','N1-10:5']
+};
+function directObject(s,noun){
+ const choices=DIRECT_OBJECTS[s.verb];
+ if(!choices)return null;
+ noun=noun||(choices.includes(s.object)?s.object:choices[0]);
+ const parts=[noun];
+ let es,source;
+ if(LAB_NOUNS[noun]){
+  const base=LAB_NOUNS[noun];
+  es=(['michi','alqo'].includes(noun)?'al ':base.gender==='f'?'la ':'el ')+base.es;
+  source=base.source;
+ }else if(LAB_VERBS[noun]){
+  es='a '+LAB_VERBS[noun].es;
+  source=LAB_VERBS[noun].source;
+ }else{
+  [es,source]=EXTRA_OBJECTS[noun];
+ }
+ if(noun==='ayllu'){
+  const person=s.adverbs.prohibicion?1:s.person;
+  parts.push('-'+POSSESS[person].slice(4));
+  es='a '+['mi','tu','su','nuestra','nuestra','su','su'][person]+' familia';
+ }
+ if(s.verb==='pallay'&&noun==='papa')es='papas';
+ parts.push('-ta');
+ return {noun,q:parts.join('').replaceAll('-',''),parts,es,source};
 }
 
-// Se muestran los tiempos y la persona del modelo C02, incluso cuando dos
-// terminaciones coinciden. Para el mandato solo se ofrece la segunda singular.
+// Presente e indefinido en el orden yo, tú, él, nosotros, ellos.
+// En castellano coinciden las dos formas de nosotros y las de ustedes y ellos.
+const SPANISH_FORMS={
+ puñuy:['duermo duermes duerme dormimos duermen','dormí dormiste durmió dormimos durmieron','duermas'],
+ pujllay:['juego juegas juega jugamos juegan',null,'juegues'],
+ ayqey:['huyo huyes huye huimos huyen','hui huiste huyó huimos huyeron','huyas'],
+ iñiy:['creo crees cree creemos creen','creí creíste creyó creímos creyeron','creas'],
+ "nak'ay":['degüello degüellas degüella degollamos degüellan',null,'degüelles'],
+ ñakay:['maldigo maldices maldice maldecimos maldicen','maldije maldijiste maldijo maldijimos maldijeron','maldigas'],
+ pallay:['recojo recoges recoge recogemos recogen',null,'recojas'],
+ qallariy:['empiezo empiezas empieza empezamos empiezan',null,'empieces'],
+ qarpay:['riego riegas riega regamos riegan',null,'riegues'],
+ asiy:['río ríes ríe reímos ríen','reí reíste rio reímos rieron','rías'],
+ qoy:['doy das da damos dan','di diste dio dimos dieron','des'],
+ tarpuy:['siembro siembras siembra sembramos siembran',null,'siembres']
+};
 function spanishVerb({verb,person,tense},command){
- const infinitive=LAB_VERBS[verb].es;
- if(command)return ({puñuy:'duermas',pujllay:'juegues'})[verb]||infinitive.slice(0,-2)+'es';
- if(tense==='futuro')return infinitive+['é','ás','á','emos','emos','án','án'][person];
- if(verb==='pujllay')return (tense==='pasado'?
-  ['jugué','jugaste','jugó','jugamos','jugamos','jugaron','jugaron']:
-  ['juego','juegas','juega','jugamos','jugamos','juegan','juegan'])[person];
- if(verb==='puñuy')return (tense==='pasado'?
-  ['dormí','dormiste','durmió','dormimos','dormimos','durmieron','durmieron']:
-  ['duermo','duermes','duerme','dormimos','dormimos','duermen','duermen'])[person];
- return infinitive.slice(0,-2)+(tense==='pasado'?
-  ['é','aste','ó','amos','amos','aron','aron']:['o','as','a','amos','amos','an','an'])[person];
+ const infinitive=LAB_VERBS[verb].es.split(',')[0];
+ const i=[0,1,2,3,3,4,4][person];
+ const [present,past,mandate]=SPANISH_FORMS[verb]||[];
+ const root=infinitive.slice(0,-2),ar=infinitive.endsWith('ar');
+ const beforeE=root.replace(/c$/,'qu').replace(/g$/,'gu').replace(/z$/,'c');
+ if(command)return mandate||(ar?beforeE+'es':root+'as');
+ if(tense==='futuro')return infinitive.replace('í','i')+['é','ás','á','emos','án'][i];
+ const irregular=tense==='pasado'?past:present;
+ if(irregular)return irregular.split(' ')[i];
+ if(tense==='pasado'){
+  if(ar&&i===0)return beforeE+'é';
+  return root+(ar?['é','aste','ó','amos','aron']:['í','iste','ió','imos','ieron'])[i];
+ }
+ return root+(ar?['o','as','a','amos','an']:['o','es','e',infinitive.endsWith('ir')?'imos':'emos','en'])[i];
+}
+
+// Selección didáctica por acepción. Un hueco no implica que la combinación
+// sea imposible en otros contextos. La cantidad modifica la acción, no el objeto.
+const ACTIONS={
+ cantidad:["llank'ay",'takiy','tusuy','puriy','puñuy','pujllay','asnay','ñuñuy','asiy','khuyay','munay',"p'itay",'rimay','waqay'],
+ duracion:["llank'ay",'takiy','tusuy','puriy','puñuy','pujllay','maskhay','pallay','asiy','rimay','tarpuy','waqay'],
+ calidad:["llank'ay",'takiy','tusuy','puriy','puñuy','pujllay','allichay','maskhay','ñuñuy','pakay','pallay','qallariy','qarpay','kuchuy','maqchiy','maylliy',"p'itay",'qhaway','rimay','tarpuy'],
+ rapidez:["llank'ay",'takiy','tusuy','puriy','wichay','ayqey','allichay','pakay','pallay','qarpay','kuchuy','maqchiy','maylliy','oqariy','orqoy','rimay','tarpuy'],
+ fuerza:['takiy','phukuy','rimay'],
+ sorpresa:['ayqey','asiy',"p'akiy","p'itay",'waqay','qallariy'],
+ intento:["llank'ay",'ayqey','maskhay','rimay','waqay'],
+ afecto:['khuyay','munay'],
+ sinLugar:['iñiy','khuyay','munay','ayqey'],
+ sinCasa:['wichay','ayqey',"nak'ay",'tarpuy','kanay'],
+ sinCompañia:['asnay','iñiy','ñuñuy','khuyay','munay',"nak'ay",'ñakay'],
+ sinMandato:['asnay','ñuñuy','khuyay','munay']
+};
+function usableComplement(w,verb="llank'ay"){
+ if(w.relation==='pi')return w.noun==='wasi'&&!ACTIONS.sinLugar.includes(verb)&&!ACTIONS.sinCasa.includes(verb);
+ return w.relation==='wan'&&KIN.includes(w.noun)&&!ACTIONS.sinCompañia.includes(verb);
+}
+function fitsVerb(verb,type,key){
+ const inGroup=group=>ACTIONS[group].includes(verb);
+ switch(type){
+  case 'tiempo':
+   if(key==='wiñaypaq')return inGroup('afecto');
+   if(key==="ch'isiyaq")return inGroup('duracion');
+   if(inGroup('afecto')||verb==='iñiy')return ['kunan','ñawpaq'].includes(key);
+   return true;
+  case 'lugar':
+   if(inGroup('sinLugar'))return false;
+   if(key==='ukhu'&&inGroup('sinCasa'))return false;
+   if(verb==='wichay')return ['kaypi','chaypi','haqaypi','chinpapi'].includes(key);
+   return true;
+  case 'modo':
+   if(['allin','aswan allin'].includes(key))return inGroup('calidad');
+   if(key==='usqhay')return inGroup('rapidez');
+   if(key==='yanqa')return inGroup('intento');
+   if(key==='sinchi')return inGroup('fuerza');
+   if(key==="ch'uya")return verb==='rimay';
+   if(key==='qonqay')return inGroup('sorpresa');
+   return !['iñiy','khuyay','munay','asnay'].includes(verb);
+  case 'cantidad':return inGroup('cantidad')&&!(key==='sinchi'&&inGroup('fuerza'));
+  case 'prohibicion':return !inGroup('sinMandato');
+  case 'negacion':return !(key==='manaraq'&&inGroup('afecto'));
+  default:return true;
+ }
+}
+function normalizeSentence(s,preferred){
+ const a=s.adverbs;
+ const removed=[];
+ const drop=type=>{
+  if(a[type])removed.push(PHRASE_OPTIONS[type][a[type]].form);
+  delete a[type];
+ };
+ for(const [type,key] of Object.entries(a)){
+  const choice=PHRASE_OPTIONS[type][key];
+  if(!fitsVerb(s.verb,type,key)||choice.tense&&choice.tense!==s.tense)drop(type);
+ }
+ // Al elegir otra pieza se respeta la selección más reciente.
+ function resolve(first,second){
+  if(a[first]&&a[second])drop(preferred===first?second:first);
+ }
+ resolve('modo','cantidad');
+ resolve('negacion','afirmacion');
+ resolve('prohibicion','afirmacion');
+ resolve('prohibicion','negacion');
+ if(a.negacion==='manas'&&![2,6].includes(s.person))drop('negacion');
+ if(PHRASE_OPTIONS.tiempo[a.tiempo]?.tense==='pasado')resolve('tiempo','prohibicion');
+ for(const type of ['negacion','prohibicion']){
+  if(['qonqay','yanqa'].includes(a.modo))resolve('modo',type);
+  if(['chayraq','wiñaypaq'].includes(a.tiempo))resolve('tiempo',type);
+  if(['manaraq','amaraq'].includes(a[type]))resolve('cantidad',type);
+ }
+ if(['allin','aswan allin',"ch'uya"].includes(a.modo))resolve('modo','prohibicion');
+ if(a.tiempo==='wiñaypaq')resolve('cantidad','tiempo');
+ if(a.modo==='qonqay'&&["ch'isiyaq",'chayraq'].includes(a.tiempo))resolve('modo','tiempo');
+ if(s.complement&&(!usableComplement(s.complement,s.verb)||a.lugar&&s.complement.relation==='pi')){
+  removed.push(wordResult(s.complement).q);
+  s.complement=null;
+ }
+ s.object=directObject(s)?.noun;
+ s.removed=removed;
 }
 function setSentenceTense(s,tense){
  s.tense=tense;
- const required=PHRASE_OPTIONS.tiempo[s.adverbs.tiempo]?.tense;
- if(required&&required!==tense)delete s.adverbs.tiempo;
+ normalizeSentence(s);
 }
 function chooseAdverb(s,type,key){
  const a=s.adverbs;
- if(!key){delete a[type];return;}
- // En este modelo se elige un matiz para el verbo y un tipo de enunciado.
- const exclusive=[['modo','cantidad'],['afirmacion','negacion','prohibicion']];
- for(const group of exclusive)if(group.includes(type))for(const other of group)delete a[other];
- if(type==='lugar'&&s.complement?.relation==='pi')s.complement=null;
+ if(!key){delete a[type];normalizeSentence(s);return;}
+ if(!fitsVerb(s.verb,type,key))return;
  const {tense}=PHRASE_OPTIONS[type][key];
- if(tense){
-  s.tense=tense;
-  if(tense==='pasado')delete a.prohibicion;
- }
- if(type==='prohibicion'&&PHRASE_OPTIONS.tiempo[a.tiempo]?.tense==='pasado')delete a.tiempo;
+ if(tense)s.tense=tense;
+ if(key==='manas'&&![2,6].includes(s.person))s.person=2;
  a[type]=key;
+ normalizeSentence(s,type);
 }
 function sentenceResult(s){
  const a=s.adverbs,command=Boolean(a.prohibicion),negative=command||Boolean(a.negacion);
@@ -769,6 +912,13 @@ function sentenceResult(s){
   pieces.push([complement.pieces.map(p=>p[0]).join(' + '),s.complement.relation==='pi'?'Lugar':'Compañía',complement.es,'complement',complement.q]);
   refs.add(RELATIONS[s.complement.relation][2]);
  }
+ const object=directObject(s);
+ if(object){
+  pieces.push([object.parts.join(' + '),'Objeto',object.es,'',object.q]);
+  refs.add(object.source);
+  refs.add('C04:9');
+  if(object.noun==='ayllu')refs.add('C06:14');
+ }
  add('modo');
  add('cantidad');
  const forms=command?[s.verb]:verbForms(s.verb,s.tense)[s.person].split(' / ');
@@ -780,21 +930,32 @@ function sentenceResult(s){
  pieces.push([parts.join(' + '),command?'Mandato':cap(s.tense),verbEs,'',forms[0]+(negative?'chu':'')]);
  const q=cap(pieces.map(([label,role,es,type,form])=>(form||label)+(type==='afirmacion'?',':'')).join(' '))+'.';
  const affirmation=adv('afirmacion');
- const es=cap(combineText(affirmation&&affirmation.es+',',adv('tiempo')?.es,
-  adv('negacion')?.es,adv('prohibicion')?.es,verbEs,adv('modo')?.es,adv('cantidad')?.es,
-  adv('lugar')?.es,complement?.es))+'.';
+ const sudden=a.modo==='qonqay',emphatic=a.prohibicion==='amayá',reported=a.negacion==='manas';
+ const forever=a.tiempo==='wiñaypaq',beforeObject=['allin','aswan allin','usqhay','yanqa'].includes(a.modo);
+ const es=cap(combineText(affirmation&&affirmation.es+',',reported&&'dicen que',!forever&&adv('tiempo')?.es,
+  reported?'no':adv('negacion')?.es,emphatic?'no':adv('prohibicion')?.es,sudden&&adv('modo').es,
+  verbEs,adv('cantidad')?.es,beforeObject&&adv('modo').es,object?.es,!beforeObject&&!sudden&&adv('modo')?.es,
+  adv('lugar')?.es,complement?.es,forever&&adv('tiempo').es))+(emphatic?', pues.':'.');
  const tips=[];
+ if(object)tips.push('En '+object.q+', -ta marca el objeto de la acción.');
+ if(sudden)tips.push('Aquí qonqay significa «de pronto» y se practica en pasado.');
+ if(a.negacion==='manas')tips.push('Con manas contamos lo que se dice de pay o paykuna.');
  if(negative)tips.push(command?cap(a.prohibicion)+' y -chu expresan la prohibición. La marca -y indica que te diriges a una persona.':'La negación termina en -chu, después de la marca de persona.');
  if(adv('tiempo')?.tense&&!command)tips.push('Con '+a.tiempo+' usamos el '+s.tense+' en este modelo.');
- if(adv('modo')?.suffix||a.cantidad)tips.push(a.cantidad?'Aquí -ta marca la intensidad de la acción.':'Aquí -ta indica cómo se realiza la acción.');
- if(a.lugar)tips.push('En '+a.lugar+', -pi indica dónde sucede la acción.');
+ if(adv('modo')?.suffix)tips.push('En '+adv('modo').form+', -ta indica cómo se realiza la acción.');
+ if(a.cantidad)tips.push('En '+adv('cantidad').form+', -ta indica cuánto se realiza la acción.');
+ if(a.cantidad==='asqha')tips.push('La ficha de adverbios usa asqha y el Simi Taqe escribe askha.');
+ if(a.lugar)tips.push('En '+adv('lugar').form+', -pi indica dónde sucede la acción.');
  if(forms.length>1)tips.push('También puedes decir '+forms[1]+(negative?'chu':'')+' en el futuro incluyente.');
  if(past)tips.push('La marca de pasado -ra- va antes de la persona.');
  if(s.verb==='pujllay')tips.push('C02 enseña pujllay. C05 usa pukllay. El Simi Taqe registra pukllay y señala pujllay como variante de Ayacucho.');
+ if(s.verb==='khuyay')tips.push('El Nivel 1 enseña khuyay como «amar». El Simi Taqe recoge «amor» como sustantivo y «condolerse» como verbo.');
+ if(['oqariy','orqoy'].includes(s.verb))tips.push('Conservamos '+s.verb+' del Nivel 1. El Simi Taqe registra h'+s.verb+'.');
+ if(s.verb==='ñuñuy')tips.push('En este ejemplo quien mama es un bebé o una cría.');
  if(!tips.length)tips.push('La terminación de '+forms[0]+' indica quién realiza la acción.');
  refs.add(LAB_VERBS[s.verb].source);
  if(!command)refs.add('C02:30');
- if(negative)refs.add('C05:6');
+ if(negative)refs.add(emphatic?'C05:10':'C05:6');
  if(a.cantidad==='ancha'||a.tiempo==='kunanpacha')refs.add('N3 · Adverbios:2');
  if(a.cantidad==='sinchi')refs.add('N3 · Indicativo:1');
  if(s.verb==='pujllay')refs.add('C05:6');
@@ -819,18 +980,26 @@ function workshopGroups(browse=false){
 }
 function adverbChoice(type,key,fromList=false){
  const {form,es}=PHRASE_OPTIONS[type][key];
- const active=workshop.sentence.adverbs[type]===key;
- const label=fromList?`Usar ${escapeHtml(form)} ${icon('arrow')}`:`<span><b lang="qu">${escapeHtml(form)}</b><small>${escapeHtml(es)}</small></span>${active?icon('check'):'<span aria-hidden="true">+</span>'}`;
- return workshopButton(fromList?'use':'choose',key,label,fromList?null:active,fromList?'text-button':'build-choice',`data-type="${type}"`);
+ const s=workshop.sentence;
+ const active=s.adverbs[type]===key;
+ const example=fromList&&!fitsVerb(s.verb,type,key)?SENTENCE_VERBS.find(v=>fitsVerb(v,type,key)):null;
+ const detail=example?' con '+example:key==='manas'&&![2,6].includes(s.person)?' con pay':'';
+ const label=fromList?`Usar ${escapeHtml(form+detail)} ${icon('arrow')}`:`<span><b lang="qu">${escapeHtml(form)}</b><small>${escapeHtml(es+detail)}</small></span>${active?icon('check'):'<span aria-hidden="true">+</span>'}`;
+ return workshopButton(fromList?'use':'choose',key,label,fromList?null:active,fromList?'text-button':'build-choice',`data-type="${type}" ${example?`data-example="${escapeHtml(example)}"`:''}`);
 }
 function sentenceControls(){
  const s=workshop.sentence,command=Boolean(s.adverbs.prohibicion),type=workshop.group,g=ADVERBS[type];
  const people=PERSONS.map((p,i)=>[i,p+' · '+PERSON_ES[i]]);
+ const objects=(DIRECT_OBJECTS[s.verb]||[]).map(noun=>{
+  const obj=directObject(s,noun);
+  return [noun,obj.q+' · '+obj.es];
+ });
+ const available=Object.keys(PHRASE_OPTIONS[type]).filter(key=>fitsVerb(s.verb,type,key));
  const help={
   tiempo:'Palabras como paqarin activan el futuro. Si eliges otro tiempo, se quita paqarin.',
-  lugar:'Elige dónde ocurre la acción o añade un lugar con posesión, como wasiypi.',
+  lugar:'Elige dónde ocurre la acción.'+(usableComplement(newWord(),s.verb)?' También puedes usar una palabra como wasiypi.':''),
   modo:'Para esta oración elige modo o cantidad. El último que elijas reemplaza al anterior.',
-  cantidad:'Para esta oración elige cantidad o modo. Compara anchata con asllata.',
+  cantidad:'La cantidad indica cuánto se realiza la acción y sustituye al modo.',
   afirmacion:'Confirma una respuesta. Esta opción sustituye la negación o la prohibición.',
   negacion:'Niega una acción con -chu. Esta opción sustituye la afirmación o la prohibición.',
   prohibicion:'El mandato se dirige a una persona. Al activarlo se quita cualquier fecha pasada.'
@@ -840,11 +1009,14 @@ function sentenceControls(){
   ${workshopSelect('person','Persona',people,command?1:s.person,command)}
   ${workshopSelect('tense','Tiempo',command?[['command','Mandato']]:TENSES.map(t=>[t,cap(t)]),command?'command':s.tense,command)}
  </div>
+ ${objects.length>1?`<div class="build-fields object-field">${workshopSelect('object','Objeto · -ta',objects,s.object||objects[0][0])}</div>`:
+   objects.length?`<p class="build-help">Objeto · <b>${escapeHtml(objects[0][1])}</b></p>`:''}
+ <p class="build-help" role="status">${s.removed?.length?`Se ${s.removed.length===1?'quitó':'quitaron'} ${escapeHtml(s.removed.join(', '))}. `:''}Las opciones se adaptan a <b lang="qu">${escapeHtml(s.verb)}</b>.</p>
  <div class="build-section"><div class="build-line"><h2>Adverbios</h2>${workshopButton('browse',type,`Ver lista ${icon('arrow')}`,null,'text-button')}</div>
  ${workshopGroups()}
  <div class="build-line"><h3>${g.question}</h3>${s.adverbs[type]?workshopButton('remove',type,'Quitar',null,'text-button'):''}</div>
- <div class="build-options">${Object.keys(PHRASE_OPTIONS[type]).map(k=>adverbChoice(type,k)).join('')}</div>
- <p class="build-help">${help[type]}</p></div>
+ ${available.length?`<div class="build-options">${available.map(k=>adverbChoice(type,k)).join('')}</div>
+ <p class="build-help">${help[type]}</p>`:`<p class="build-help">Para practicar ${g.title.toLowerCase()}, elige otro verbo o prueba un ejemplo en «Ver lista».</p>`}</div>
  <div class="build-foot">${workshopButton(s.complement?'edit':'mode','word',`${icon('tools')} ${s.complement?'Editar '+escapeHtml(wordResult(s.complement).q):'Añadir una palabra con sufijos'}`,null,'text-button')}
  ${s.complement?workshopButton('remove','complement','Quitar',null,'text-button'):''}</div>`;
 }
@@ -863,7 +1035,7 @@ function wordControls(){
  <div class="build-options">${rels.map(key=>{const [role,prep]=RELATIONS[key];
  return workshopButton('relation',key,`<span><b>-${key}</b><small>${role}${prep?' · '+prep:''}</small></span>${w.relation===key?icon('check'):'<span aria-hidden="true">+</span>'}`,w.relation===key,'build-choice');
  }).join('')}</div>
- <p class="build-help">Elige una relación para esta base. Para usar la palabra en tu oración, prueba wasi con -pi o un familiar con -wan.</p></div>
+ <p class="build-help">Elige una relación para esta base. ${usableComplement(w)&&!usableComplement(w,workshop.sentence.verb)?`Para usar esta palabra, cambia ${escapeHtml(workshop.sentence.verb)} por un verbo como llank'ay.`:'Para usar la palabra en tu oración, prueba wasi con -pi o un familiar con -wan.'}</p></div>
  <div class="build-foot">${workshopButton('tab','suffix','Ver ejemplos por tipo '+icon('arrow'),null,'text-button')}</div>`;
 }
 function resultPanel(sentence){
@@ -882,7 +1054,7 @@ function resultPanel(sentence){
   <h3>${sentence?'La oración por partes':'La palabra por partes'}</h3>
   <ul>${parts}</ul>
   <p class="build-hint">${icon('bulb')}<span>${escapeHtml(hint)}</span></p>
-  ${!sentence&&usableComplement(w)?workshopButton('attach','',`Usar ${escapeHtml(result.q)} en la oración ${icon('arrow')}`,null,'button primary'):''}
+  ${!sentence&&usableComplement(w,workshop.sentence.verb)?workshopButton('attach','',`Usar ${escapeHtml(result.q)} en la oración ${icon('arrow')}`,null,'button primary'):''}
   <div class="source-line">${result.refs.map(sourceLink).join('')}</div></div>
  </section>`;
 }
@@ -925,7 +1097,7 @@ function updateAdverbs(){
    }).join('')}</ul></section>`;
  }).join('');
  $('adverb-summary').textContent=count===1?'1 entrada de clase':count+' entradas de clase';
- $('adverb-hits').innerHTML=sections?`<p class="build-help">Pulsa «Usar» para llevar una forma a tu oración. Las demás entradas necesitan otro contexto.</p>${sections}`:'<p class="empty">No hay coincidencias. Prueba con otra palabra o quita el filtro.</p>';
+ $('adverb-hits').innerHTML=sections?`<p class="build-help">Tu verbo es <b lang="qu">${escapeHtml(workshop.sentence.verb)}</b>. «Usar» añade la forma a tu oración. Si el botón indica otro verbo o persona, también se cambia esa selección.</p>${sections}`:'<p class="empty">No hay coincidencias. Prueba con otra palabra o quita el filtro.</p>';
 }
 
 function wordFromSample(sample){
@@ -948,8 +1120,9 @@ function workshopTab(tab){
 function builderChanged(el){
  const s=workshop.sentence,w=workshop.word;
  switch(el.id){
-  case 'build-verb':s.verb=el.value;break;
-  case 'build-person':s.person=Number(el.value);break;
+  case 'build-verb':s.verb=el.value;normalizeSentence(s);break;
+  case 'build-object':s.object=el.value;s.removed=[];break;
+  case 'build-person':s.person=Number(el.value);normalizeSentence(s);break;
   case 'build-tense':setSentenceTense(s,el.value);break;
   case 'build-owner':w.owner=Number(el.value);break;
   case 'build-noun':
@@ -976,7 +1149,7 @@ function workshopAction(button){
   case 'group':workshop.group=value;break;
   case 'choose':chooseAdverb(s,type,s.adverbs[type]===value?'':value);break;
   case 'remove':
-   if(value==='complement')s.complement=null;
+   if(value==='complement'){s.complement=null;s.removed=[];}
    else chooseAdverb(s,value,'');
    break;
   case 'edit':
@@ -987,19 +1160,20 @@ function workshopAction(button){
    workshop.mode=value;
    break;
   case 'clear':
-   if(workshop.mode==='sentence'){s.adverbs={};s.complement=null;}
+   if(workshop.mode==='sentence'){s.adverbs={};s.complement=null;s.removed=[];}
    else Object.assign(w,{owner:-1,plural:false,small:false,relation:''});
    break;
   case 'relation':w.relation=w.relation===value?'':value;break;
   case 'small':w.small=!w.small;break;
   case 'plural':w.plural=!w.plural;break;
   case 'attach':
-   if(!usableComplement(w))return;
+   if(!usableComplement(w,s.verb))return;
    if(w.relation==='pi')delete s.adverbs.lugar;
-   s.complement={...w};
+   s.complement={...w};s.removed=[];
    workshop.mode='sentence';
    return workshopTab('build');
   case 'use':
+   if(button.dataset.example)s.verb=button.dataset.example;
    chooseAdverb(s,type,value);
    workshop.group=type;workshop.mode='sentence';
    return workshopTab('build');
