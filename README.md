@@ -1,6 +1,6 @@
 # Rimay · Quechua interactivo · Beta pública
 
-Herramienta de práctica de quechua en español: 36 prácticas, 180 retos, diccionario bilingüe con material de clase y Simi Taqe, taller de palabras y oraciones, guías de los niveles 2 a 4. El taller ofrece 41 verbos del curso en ocho formas de tiempo y aspecto, 32 sustantivos para practicar posesión con las siete personas, y 259 fichas de sufijos, cada una con un reto de escritura y otro de interpretación.
+Herramienta de práctica de quechua en español: 39 prácticas, 195 retos, diccionario bilingüe con material de clase y Simi Taqe, taller de palabras y oraciones, guías de los niveles 2 a 4. El taller ofrece 41 verbos del curso en ocho formas de tiempo y aspecto, 32 sustantivos para practicar posesión con las siete personas, y 263 fichas de sufijos, cada una con un reto de escritura y otro de interpretación.
 
 La identidad visual usa marrón, dorado y rojo oscuro, con una silueta de llama en la marca, la cabecera móvil y el icono del navegador.
 
@@ -22,7 +22,9 @@ Elige **Material de clase** o **Simi Taqe** para acotar la búsqueda. Combina ca
 
 ## Nivel 4 · Apuntes parciales de clase
 
-Abre **Taller → Conjugación → Ver away con -sqa**. Compara `awasqa` con `awashasqa`. Puedes practicar las siete personas en una columna o las catorce formas de las dos columnas. En **Sufijos** filtra por Nivel 4 para consultar las 66 fichas. Las etapas 10 a 12 incluyen 45 retos. Estas actividades se basan en apuntes parciales y distinguen las formas de clase de las aplicaciones del modelo.
+Abre **Taller → Conjugación → Ver away con -sqa**. Compara `awasqa` con `awashasqa`. Puedes practicar las siete personas en una columna o las catorce formas de las dos columnas. En **Sufijos** filtra por Nivel 4 para consultar las 70 fichas. Las etapas 10 a 13 incluyen 60 retos. Estas actividades se basan en apuntes parciales y distinguen las formas de clase de las aplicaciones del modelo.
+
+En la **etapa 13** pulsa **Combinar -na y -paq**. Compara `mikhunata` con `mikhunapaq` y `mikhunanpaq`. **Armar por partes** permite probar las dos finalidades. **Comparar el clima** muestra 13 parejas con y sin `-sha-`. El repaso de Nivel 4 reúne diez actividades de las cuatro etapas.
 
 ## Nivel 3 · Cómo se combinan los sufijos
 
@@ -47,7 +49,7 @@ El taller conserva el modelo de `llank'ay` (C02, p. 30) y añade los modelos de 
 
 **Posesión** incluye 32 bases y las siete personas. Las notas de Nivel 4 añaden el contraste entre `wallpay` y `añasniy` y las formas de la tarea.
 
-**Sufijos** ofrece 259 fichas. Filtra por tema, busca una palabra o escribe una terminación con guion. Cada ficha permite escribir la forma, elegir su significado y consultar la explicación. Puedes hacer una serie de hasta cinco retos de la selección. Se conservan los identificadores de los ejercicios anteriores.
+**Sufijos** ofrece 263 fichas. Filtra por tema, busca una palabra o escribe una terminación con guion. Cada ficha permite escribir la forma, elegir su significado y consultar la explicación. Puedes hacer una serie de hasta cinco retos de la selección. Se conservan los identificadores de los ejercicios anteriores.
 
 En **Guía del curso** y **Taller → Sufijos** se pueden abrir los inventarios de los niveles 2 y 3. Distinguen lo enseñado en clase de las lecturas de ejemplos y de los análisis que siguen abiertos. Se conservan las cinco vocales del quechua Collao, los apóstrofos y las tildes. Las referencias al *Simi Taqe* corresponden a la Academia Mayor de la Lengua Quechua, Cusco, 2005. El inventario cita las páginas físicas del PDF. El diccionario cita las páginas impresas de la obra.
 
